@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور | استوديو القرآن الكريم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green:#174b38;
+  --dark:#103527;
+  --gold:#c6a46b;
+  --cream:#f7f8f3;
+  --white:#fff;
+  --muted:#78877e;
+  --border:#e5eae3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:#243a2e;
+  font-family:'Cairo',sans-serif;
+}
+header{
+  background:var(--dark);
+  color:white;
+  padding:15px 6%;
+  border-bottom:3px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{
+  width:45px;height:45px;border:1px solid var(--gold);
+  color:var(--gold);border-radius:14px;
+  display:grid;place-items:center;font-size:27px
+}
+.logo h1{font-size:25px;margin:0}
+.logo small{font-size:11px;color:#cbd9cf}
+header .tag{font-size:11px;color:#e5d5b5}
+main{max-width:1050px;margin:auto;padding:25px 15px 50px}
+.intro{text-align:center;margin:12px 0 25px}
+.intro h2{color:var(--green);font-size:25px;margin:0 0 5px}
+.intro p{font-size:13px;color:var(--muted);margin:0}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:20px;margin-bottom:16px;
+  box-shadow:0 5px 20px #193a2408;
+}
+.card h3{font-size:16px;margin:0 0 15px}
+.number{color:var(--gold);margin-left:7px}
+label{font-size:13px;font-weight:700}
+.field{margin:12px 0}
+.field label{display:block;margin-bottom:7px}
+input[type=url],input[type=text]{
+  width:100%;padding:12px;border:1px solid #dce4dc;
+  border-radius:10px;background:#fbfcfa;
+  font:13px 'Cairo';direction:ltr;text-align:left;
+}
+input:focus{outline:1px solid var(--green)}
+button{
+  border:0;border-radius:10px;padding:11px 15px;
+  font:700 13px 'Cairo';cursor:pointer;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--green);color:white}
+.secondary{background:#edf3ed;color:var(--green)}
+.full{width:100%}
+.upload{
+  display:block;border:2px dashed #c4d5c7;
+  background:#f8faf6;padding:17px;border-radius:12px;
+  text-align:center;cursor:pointer;margin-top:10px;
+}
+.upload:hover{border-color:var(--green)}
+.upload strong{display:block;font-size:13px}
+.upload small{font-size:11px;color:var(--muted)}
+input[type=file]{display:none}
+.hint{font-size:11px;color:var(--muted);line-height:1.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) 220px;
+  gap:20px;align-items:start;
+}
+.preview-shell{
+  max-width:340px;margin:auto;background:#153d2e;
+  padding:8px;border-radius:15px;
+}
+canvas{
+  display:block;width:100%;height:auto;
+  aspect-ratio:9/16;background:#153d2e;border-radius:9px;
+}
+.controls{display:flex;gap:8px;margin-top:10px}
+.controls button{flex:1}
+.status{
+  background:#eff5ef;color:var(--green);
+  padding:12px;border-radius:10px;
+  font-size:12px;line-height:1.9;margin-top:12px;
+}
+.range{width:100%;accent-color:var(--green)}
+.range-info{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.preset{
+  height:65px;color:white;font:700 12px 'Cairo';
+  text-shadow:0 1px 4px #000;
+  border:2px solid transparent;
+}
+.preset.active{border-color:var(--gold)}
+.forest{background:linear-gradient(135deg,#173e2b,#84a878)}
+.sky{background:linear-gradient(135deg,#345c85,#b6c7c2)}
+.sunset{background:linear-gradient(135deg,#70413a,#e5a46a)}
+.night{background:linear-gradient(135deg,#101b37,#667398)}
+.progress{
+  height:7px;background:#e8eee8;border-radius:9px;
+  margin-top:12px;overflow:hidden;
+}
+.progress div{height:100%;width:0;background:var(--gold)}
+.download{
+  display:none;text-align:center;text-decoration:none;
+  background:#e8f4e9;color:var(--green);
+  padding:13px;border-radius:10px;font-weight:800;
+  margin-top:12px;font-size:13px;
+}
+footer{text-align:center;color:#8a968d;font-size:11px;padding:10px}
+@media(max-width:650px){
+  .preview-layout{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  header{padding:12px}
+  header .tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">۞</div>
+    <div>
+      <h1>نور</h1>
+      <small>استوديو صناعة المقاطع القرآنية</small>
+    </div>
+  </div>
+  <div class="tag">نسأل الله القبول والنفع</div>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>مرحباً بك في نور</h2>
+    <p>مقطعك القرآني، بخلفية جميلة، وبخطوات بسيطة</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="number">01</span> مقطع القرآن الكريم</h3>
+    <div class="field">
+      <label>رابط ملف فيديو مباشر</label>
+      <input id="sourceURL" type="url" placeholder="https://example.com/video.mp4">
+      <button class="secondary full" id="loadSourceURL" style="margin-top:8px">
+        استخدام رابط الفيديو
+      </button>
+    </div>
+    <p class="hint">يجب أن يكون الرابط لملف فيديو مباشر، وليس صفحة YouTube أو TikTok.</p>
+    <div style="text-align:center;color:#9aa39b;font-size:11px">أو</div>
+    <label class="upload" for="sourceFile">
+      <strong>📖 اختيار مقطع القرآن من الجهاز</strong>
+      <small>MP4 أو WebM أو MOV</small>
+    </label>
+    <input id="sourceFile" type="file" accept="video/*">
+    <p class="hint" id="sourceInfo">لم يتم اختيار مقطع بعد.</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="number">02</span> اختر الخلفية</h3>
+
+    <div class="field">
+      <label>رابط صورة مباشر</label>
+      <input id="imageURL" type="url" placeholder="https://example.com/image.jpg">
+      <button class="secondary full" id="loadImageURL" style="margin-top:8px">
+        استخدام الصورة
+      </button>
+    </div>
+
+    <div class="field">
+      <label>رابط فيديو خلفية مباشر</label>
+      <input id="videoURL" type="url" placeholder="https://example.com/background.mp4">
+      <button class="secondary full" id="loadVideoURL" style="margin-top:8px">
+        استخدام فيديو الخلفية
+      </button>
+    </div>
+
+    <div style="text-align:center;color:#9aa39b;font-size:11px">أو ارفع من جهازك</div>
+    <div class="grid">
+      <div>
+        <label class="upload" for="bgImageFile">
+          <strong>🖼️ صورة</strong>
+          <small>JPG / PNG / WebP</small>
+        </label>
+        <input id="bgImageFile" type="file" accept="image/*">
+      </div>
+      <div>
+        <label class="upload" for="bgVideoFile">
+          <strong>🎞️ فيديو</strong>
+          <small>MP4 / WebM</small>
+        </label>
+        <input id="bgVideoFile" type="file" accept="video/*">
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px">خلفيات تجريبية</h3>
+    <div class="presets">
+      <button class="preset forest active" data-bg="forest">🌿 طبيعة</button>
+      <button class="preset sky" data-bg="sky">☁️ سماء</button>
+      <button class="preset sunset" data-bg="sunset">🌅 غروب</button>
+      <button class="preset night" data-bg="night">🌙 ليل</button>
+    </div>
+    <p class="hint" id="bgInfo">الخلفية الحالية: طبيعة تجريبية.</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="number">03</span> ضبط إزالة الأسود</h3>
+    <label>حساسية إزالة الخلفية السوداء</label>
+    <input class="range" id="sensitivity" type="range" min="1" max="100" value="20">
+    <div class="range-info">
+      <span>منخفضة</span>
+      <strong id="sensitivityText">20</strong>
+      <span>عالية</span>
+    </div>
+    <p class="hint">ابدأ بحساسية منخفضة وارفعها تدريجياً. إذا اختفت أجزاء من الحروف، خفّض الحساسية.</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="number">04</span> معاينة المقطع</h3>
+    <div class="preview-layout">
+      <div>
+        <div class="preview-shell">
+          <canvas id="screen" width="540" height="960"></canvas>
+        </div>
+        <div class="controls">
+          <button class="primary" id="playBtn" disabled>▶ تشغيل</button>
+          <button class="secondary" id="pauseBtn" disabled>Ⅱ إيقاف</button>
+        </div>
+        <p class="hint" style="text-align:center">معاينة عمودية بنسبة 9:16.</p>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:700">حالة الاستوديو</p>
+        <p class="hint">المقاس: 1080 × 1920</p>
+        <p class="hint">الصوت: من المقطع الأصلي</p>
+        <p class="hint">الآيات: من الفيديو الأصلي</p>
+        <div id="previewStatus" class="status">بانتظار تحميل الفيديو.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3><span class="number">05</span> إنشاء المقطع النهائي</h3>
+    <button class="primary full" id="exportBtn" disabled>
+      ✨ إنشاء الفيديو وتحميله
+    </button>
+    <div id="exportStatus" class="status">اختر مقطع القرآن أولاً.</div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <a id="download" class="download" download="noor-quran.webm">
+      ⬇ تحميل الفيديو النهائي
+    </a>
+    <p class="hint">اترك الصفحة مفتوحة أثناء المعالجة. التصدير يعتمد على إمكانات المتصفح وقد يستغرق مدة الفيديو أو أكثر.</p>
+  </section>
+</main>
+
+<footer>نور ۞ | استوديو المقاطع القرآنية</footer>
+
+<video id="source" playsinline preload="auto" style="display:none"></video>
+<video id="bgVideo" playsinline muted loop preload="auto" style="display:none"></video>
+
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('screen');
+const ctx = canvas.getContext('2d',{alpha:false});
+const work = document.createElement('canvas');
+work.width=360;
+work.height=640;
+const wctx=work.getContext('2d',{willReadFrequently:true});
+const source=$('source');
+const bgVideo=$('bgVideo');
+
+let sourceObject=null;
+let bgObject=null;
+let bgImage=null;
+let bgMode='preset';
+let preset='forest';
+let raf=0;
+let exporting=false;
+let recorder=null;
+let chunks=[];
+let sourceIsLocal=false;
+
+const palettes={
+ forest:['#173e2b','#477b50','#a9b68a'],
+ sky:['#345c85','#82a9bb','#e6dfc7'],
+ sunset:['#70413a','#bd7855','#e8b578'],
+ night:['#101b37','#34466b','#7888a6']
+};
+
+function status(t){$('previewStatus').textContent=t}
+function exportStatus(t){$('exportStatus').textContent=t}
+function setProgress(v){$('progressBar').style.width=Math.min(100,Math.max(0,v))+'%'}
+function validURL(s){
+ try{
+  const u=new URL(s);
+  return u.protocol==='https:'||u.protocol==='http:';
+ }catch(e){return false}
+}
+function ready(){
+ const ok=source.readyState>=2&&source.videoWidth>0;
+ $('playBtn').disabled=!ok;
+ $('pauseBtn').disabled=!ok;
+ $('exportBtn').disabled=!ok||exporting;
+}
+function cover(c,media,x,y,width,height){
+ const mw=media.videoWidth||media.naturalWidth;
+ const mh=media.videoHeight||media.naturalHeight;
+ if(!mw||!mh)return;
+ const scale=Math.max(width/mw,height/mh);
+ const dw=mw*scale,dh=mh*scale;
+ c.drawImage(media,x+(width-dw)/2,y+(height-dh)/2,dw,dh);
+}
+function drawBackground(){
+ if(bgMode==='image'&&bgImage){
+  cover(ctx,bgImage,0,0,540,960);
+  return;
+ }
+ if(bgMode==='video'&&bgVideo.readyState>=2){
+  cover(ctx,bgVideo,0,0,540,960);
+  return;
+ }
+ const p=palettes[preset];
+ const g=ctx.createLinearGradient(0,0,540,960);
+ g.addColorStop(0,p[0]);
+ g.addColorStop(.55,p[1]);
+ g.addColorStop(1,p[2]);
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,540,960);
+
+ ctx.strokeStyle='rgba(255,255,255,.10)';
+ ctx.lineWidth=1;
+ for(let x=25;x<540;x+=55){
+  for(let y=25;y<960;y+=55){
+   ctx.beginPath();
+   ctx.moveTo(x,y-12);
+   ctx.lineTo(x+12,y);
+   ctx.lineTo(x,y+12);
+   ctx.lineTo(x-12,y);
+   ctx.closePath();
+   ctx.stroke();
+  }
+ }
+}
+function drawForeground(){
+ if(source.readyState<2||!source.videoWidth)return;
+
+ const sw=source.videoWidth,sh=source.videoHeight;
+ wctx.clearRect(0,0,360,640);
+ const scale=Math.min(360/sw,640/sh);
+ const dw=sw*scale,dh=sh*scale;
+ wctx.drawImage(source,(360-dw)/2,(640-dh)/2,dw,dh);
+
+ let frame;
+ try{
+  frame=wctx.getImageData(0,0,360,640);
+ }catch(e){
+  status('هذا الرابط يمنع معالجة الفيديو بسبب سياسة CORS. استخدم ملفاً محلياً أو مصدراً يسمح بالوصول.');
+  return;
+ }
+
+ const d=frame.data;
+ const sensitivity=Number($('sensitivity').value);
+ const low=sensitivity*.45;
+ const high=low+Math.max(35,75-sensitivity*.25);
+
+ for(let i=0;i<d.length;i+=4){
+  const lum=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+  let a=Math.max(0,Math.min(1,(lum-low)/(high-low)));
+  a=a*a*(3-2*a);
+  d[i+3]=Math.round(d[i+3]*a);
+ }
+ wctx.putImageData(frame,0,0);
+ ctx.drawImage(work,0,0,540,960);
+}
+function draw(){
+ drawBackground();
+ drawForeground();
+}
+function loop(){
+ draw();
+ raf=requestAnimationFrame(loop);
+}
+function startLoop(){if(!raf)loop()}
+function stopLoop(){
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;
+ draw();
+}
+function stopBg(){bgVideo.pause()}
+function clearDownload(){
+ $('download').style.display='none';
+}
+function resetSource(url,local){
+ source.pause();
+ source.removeAttribute('crossorigin');
+ if(!local)source.crossOrigin='anonymous';
+ source.src=url;
+ sourceIsLocal=local;
+ source.load();
+ clearDownload();
+ status('جاري تحميل الفيديو...');
+ exportStatus('جاري تجهيز المقطع...');
+}
+
+$('loadSourceURL').onclick=()=>{
+ const url=$('sourceURL').value.trim();
+ if(!validURL(url)){
+  alert('أدخل رابط فيديو صحيحاً.');
+  return;
+ }
+ resetSource(url,false);
+};
+
+$('sourceFile').onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(sourceObject)URL.revokeObjectURL(sourceObject);
+ sourceObject=URL.createObjectURL(file);
+ resetSource(sourceObject,true);
+ $('sourceInfo').textContent='تم اختيار: '+file.name;
+};
+
+function setImage(url){
+ const img=new Image();
+ img.crossOrigin='anonymous';
+ img.onload=()=>{
+  bgImage=img;
+  bgMode='image';
+  stopBg();
+  document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
+  $('bgInfo').textContent='تم تحميل الصورة بنجاح.';
+  draw();
+ };
+ img.onerror=()=>alert('تعذر تحميل الصورة. قد يمنع الموقع استخدامها من صفحة أخرى.');
+ img.src=url;
+}
+$('loadImageURL').onclick=()=>{
+ const url=$('imageURL').value.trim();
+ if(!validURL(url))return alert('أدخل رابط صورة صحيحاً.');
+ setImage(url);
+};
+
+function setVideoBackground(url){
+ bgVideo.pause();
+ bgVideo.crossOrigin='anonymous';
+ bgVideo.src=url;
+ bgVideo.muted=true;
+ bgVideo.loop=true;
+ bgVideo.load();
+ bgMode='video';
+ bgImage=null;
+ document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
+ bgVideo.onloadeddata=()=>{
+  bgVideo.play().catch(()=>{});
+  $('bgInfo').textContent='تم تحميل فيديو الخلفية.';
+  draw();
+ };
+ bgVideo.onerror=()=>alert('تعذر تحميل فيديو الخلفية. تأكد من أن الرابط مباشر ويسمح بالوصول.');
+}
+$('loadVideoURL').onclick=()=>{
+ const url=$('videoURL').value.trim();
+ if(!validURL(url))return alert('أدخل رابط فيديو صحيحاً.');
+ setVideoBackground(url);
+};
+
+$('bgImageFile').onchange=e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ if(bgObject)URL.revokeObjectURL(bgObject);
+ bgObject=URL.createObjectURL(f);
+ setImage(bgObject);
+};
+$('bgVideoFile').onchange=e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ if(bgObject)URL.revokeObjectURL(bgObject);
+ bgObject=URL.createObjectURL(f);
+ setVideoBackground(bgObject);
+};
+
+document.querySelectorAll('.preset').forEach(b=>{
+ b.onclick=()=>{
+  preset=b.dataset.bg;
+  bgMode='preset';
+  bgImage=null;
+  stopBg();
+  document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('bgInfo').textContent='الخلفية: '+b.textContent;
+  draw();
+ };
+});
+
+$('sensitivity').oninput=()=>{
+ $('sensitivityText').textContent=$('sensitivity').value;
+ draw();
+};
+
+source.onloadedmetadata=()=>{
+ $('sourceInfo').textContent='مدة الفيديو: '+(source.duration?source.duration.toFixed(1)+' ثانية':'غير معروفة');
+};
+source.onloadeddata=()=>{
+ source.pause();
+ try{source.currentTime=0}catch(e){}
+ draw();
+ ready();
+ status('تم تحميل الفيديو. اضغط تشغيل للمعاينة.');
+ exportStatus('المقطع جاهز للمعالجة.');
+};
+source.onerror=()=>{
+ status('تعذر تحميل الفيديو. تأكد من صيغة الملف أو صلاحية الرابط.');
+ ready();
+};
+
+$('playBtn').onclick=async()=>{
+ if(source.readyState<2)return;
+ if(source.ended)source.currentTime=0;
+ try{
+  await source.play();
+  if(bgMode==='video')bgVideo.play().catch(()=>{});
+  startLoop();
+  status('المعاينة تعمل الآن.');
+ }catch(e){status('تعذر تشغيل الفيديو. حاول مرة أخرى.')}
+};
+$('pauseBtn').onclick=()=>{
+ source.pause();
+ stopLoop();
+ status('تم إيقاف المعاينة.');
+};
+
+function supportedMime(){
+ const types=[
+  'video/webm;codecs=vp9,opus',
+  'video/webm;codecs=vp8,opus',
+  'video/webm'
+ ];
+ return types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+}
+
+$('exportBtn').onclick=async()=>{
+ if(exporting||source.readyState<2)return;
+ if(!window.MediaRecorder||!canvas.captureStream){
+  exportStatus('المتصفح لا يدعم تصدير الفيديو. استخدم Chrome حديثاً.');
+  return;
+ }
+ const capture=source.captureStream||source.mozCaptureStream;
+ if(!capture){
+  exportStatus('المتصفح لا يدعم التقاط صوت الفيديو.');
+  return;
+ }
+ if(!Number.isFinite(source.duration)||source.duration<=0){
+  exportStatus('تعذر معرفة مدة الفيديو.');
+  return;
+ }
+
+ exporting=true;
+ ready();
+ clearDownload();
+ setProgress(0);
+ exportStatus('جاري تجهيز الفيديو...');
+
+ let output=null,original=null,videoStream=null;
+
+ try{
+  source.pause();
+  source.currentTime=0;
+  draw();
+
+  videoStream=canvas.captureStream(25);
+  original=capture.call(source);
+  const audio=original.getAudioTracks();
+
+  if(!audio.length){
+   throw new Error('لم يتم العثور على مسار صوت في المقطع.');
+  }
+
+  output=new MediaStream([
+   ...videoStream.getVideoTracks(),
+   ...audio
+  ]);
+
+  const mime=supportedMime();
+  const options={videoBitsPerSecond:5000000};
+  if(mime)options.mimeType=mime;
+
+  chunks=[];
+  recorder=new MediaRecorder(output,options);
+
+  recorder.ondataavailable=e=>{
+   if(e.data&&e.data.size)chunks.push(e.data);
+  };
+
+  recorder.onerror=()=>{
+   exportStatus('حدث خطأ أثناء تسجيل الفيديو.');
+  };
+
+  recorder.onstop=()=>{
+   const type=recorder.mimeType||'video/webm';
+   const blob=new Blob(chunks,{type});
+   const url=URL.createObjectURL(blob);
+
+   $('download').href=url;
+   $('download').download='noor-quran.webm';
+   $('download').style.display='block';
+
+   videoStream.getTracks().forEach(t=>t.stop());
+   original.getTracks().forEach(t=>t.stop());
+
+   exporting=false;
+   ready();
+   setProgress(100);
+   exportStatus('اكتمل إنشاء الفيديو. يمكنك تحميله الآن.');
+   stopLoop();
+  };
+
+  recorder.start(1000);
+  if(bgMode==='video')bgVideo.play().catch(()=>{});
+  startLoop();
+  await source.play();
+
+  exportStatus('نور يعالج الفيديو الآن. اترك الصفحة مفتوحة.');
+
+  const duration=source.duration;
+  const timer=setInterval(()=>{
+   if(!exporting){clearInterval(timer);return}
+   setProgress(source.currentTime/duration*100);
+  },300);
+
+  source.onended=()=>{
+   if(exporting&&recorder&&recorder.state!=='inactive'){
+    source.pause();
+    recorder.stop();
+   }
+  };
+
+ }catch(err){
+  exporting=false;
+  if(recorder&&recorder.state!=='inactive')recorder.stop();
+  if(videoStream)videoStream.getTracks().forEach(t=>t.stop());
+  if(original)original.getTracks().forEach(t=>t.stop());
+  ready();
+  stopLoop();
+  exportStatus('تعذر التصدير: '+err.message);
+ }
+};
+
+draw();
+</script>
+</body>
+</html>
